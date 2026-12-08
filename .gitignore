@@ -1,4 +1,5 @@
 node_modules/
+inngest-workflows/frontend/dist/
 .env
 .env.*
 !.env.example

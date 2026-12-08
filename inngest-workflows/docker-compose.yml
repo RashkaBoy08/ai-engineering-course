@@ -1,0 +1,32 @@
+services:
+  inngest:
+    image: inngest/inngest:latest
+    command:
+      - inngest
+      - dev
+      - --no-discovery
+      - -u
+      - http://backend:3001/api/inngest
+    ports:
+      - "127.0.0.1:8288:8288"
+      - "127.0.0.1:8289:8289"
+
+  backend:
+    build: ./backend
+    environment:
+      HOST: 0.0.0.0
+      INNGEST_DEV: http://inngest:8288
+      PORT: 3001
+    expose:
+      - "3001"
+    depends_on:
+      - inngest
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:3001
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
